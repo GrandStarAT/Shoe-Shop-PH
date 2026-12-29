@@ -55,9 +55,9 @@ export const Footer: React.FC = () => {
               Drop Alerts
             </p>
             <p className="text-sm text-zinc-400 mb-4">
-              Get notified first when new Kobe, GT Cut, and Sabrina pairs land.
+              Get notified first when new RedTape, Adidas, Reebok, and Crivit pairs land.
             </p>
-            <form onSubmit={handleSubmit} className="flex items-center gap-2">
+            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input
                 type="email"
                 required
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.24em] text-zinc-500">
-          <span>&copy; 2026 SHOE SHOP PH. All rights reserved.</span>
+          <span>&copy; 2026 Premium Export Shoes. All rights reserved.</span>
           <span>Manila &bull; Black / White / Gray / Silver</span>
         </div>
       </div>

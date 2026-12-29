@@ -1,4 +1,4 @@
-export type ProductCategory = 'Kobe' | 'Sabrina' | 'GT Cut'
+export type ProductCategory = 'Running' | 'Lifestyle'
 
 export interface Product {
   id: string

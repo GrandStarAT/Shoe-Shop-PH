@@ -46,8 +46,8 @@ export const CraftSection: React.FC = () => {
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm md:text-base text-zinc-400 leading-relaxed">
-              SHOE SHOP PH pairs stripped-back black, white, gray, and silver
-              editorial minimalism with high-octane basketball footwear — letting
+              Premium Export Shoes pairs stripped-back black, white, gray, and silver
+              editorial minimalism with high-octane performance footwear — letting
               each colorway command the room the moment it arrives.
             </p>
           </div>
@@ -59,10 +59,10 @@ export const CraftSection: React.FC = () => {
             return (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: idx * 0.08 }}
+                initial={{ opacity: 0, y: 34, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: false, amount: 0.15 }}
+                transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-3xl border border-white/10 bg-[#121216] p-7 hover:border-white/25 transition-colors"
               >
                 <div className="w-11 h-11 rounded-2xl border border-white/15 bg-white/[0.04] flex items-center justify-center mb-6">

@@ -115,7 +115,7 @@ export const FullscreenMenu: React.FC<FullscreenMenuProps> = ({
           {/* Bottom info */}
           <div className="max-w-[1440px] w-full mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] uppercase tracking-[0.24em] text-zinc-500">
             <span>Manila &bull; Philippines</span>
-            <span>Monochrome Edition &copy; 2026 SHOE SHOP PH</span>
+            <span>Monochrome Edition &copy; 2026 Premium Export Shoes</span>
           </div>
         </motion.div>
       )}

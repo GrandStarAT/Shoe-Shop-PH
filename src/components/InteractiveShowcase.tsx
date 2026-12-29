@@ -94,7 +94,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
         background: `radial-gradient(circle at 52% 45%, ${theme.bgTo} 0%, ${theme.bgFrom} 72%)`,
         color: theme.text,
       }}
-      className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden transition-[background,color] duration-700 ease-out pt-24 pb-8 px-5 md:px-12"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden transition-[background,color] duration-700 ease-out pt-24 pb-6 sm:pb-8 px-4 sm:px-6 md:px-12"
     >
       {/* Subtle architectural dot matrix matching reference #3 */}
       <div
@@ -136,19 +136,31 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
       </div>
 
       {/* Top micro breadcrumb */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto flex items-center justify-between text-[10px] uppercase tracking-[0.28em]">
+      <motion.div
+        initial={{ opacity: 0, y: -16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.55, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-20 max-w-[1440px] w-full mx-auto flex items-center justify-between text-[10px] uppercase tracking-[0.28em]"
+      >
         <span style={{ color: theme.mutedText }}>
           Collection / {active.category} / {active.shortName}
         </span>
         <span style={{ color: theme.mutedText }} className="hidden sm:inline">
           Use &larr; &rarr; or select below
         </span>
-      </div>
+      </motion.div>
 
       {/* Main Showcase Stage */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-6 md:py-10">
         {/* Left: Editorial Stacked Title & CTA */}
-        <div className="lg:col-span-4 flex flex-col items-start order-2 lg:order-1">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.65, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-4 flex flex-col items-start order-2 lg:order-1"
+        >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={active.id + '-left'}
@@ -170,9 +182,34 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                 {active.category} Edition
               </span>
 
-              <h2 className="font-display text-4xl sm:text-5xl xl:text-[3.75rem] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]">
+              <h2 className="font-display text-3xl sm:text-5xl xl:text-[3.75rem] font-extrabold uppercase leading-[0.94] tracking-[-0.03em]">
                 {active.name}
               </h2>
+
+              {/* Compact mobile/tablet price & rating strip */}
+              <div className="lg:hidden mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span className="font-display text-2xl font-bold tabular-nums">
+                  {formatPHP(active.price)}
+                </span>
+                {active.originalPrice && (
+                  <span
+                    className="text-xs line-through tabular-nums"
+                    style={{ color: theme.mutedText }}
+                  >
+                    {formatPHP(active.originalPrice)}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  {active.rating.toFixed(1)}
+                </span>
+                <span
+                  className="text-[11px] uppercase tracking-[0.14em]"
+                  style={{ color: theme.mutedText }}
+                >
+                  {active.colorway}
+                </span>
+              </div>
 
               <p
                 className="mt-4 text-sm md:text-[15px] leading-relaxed max-w-sm"
@@ -234,10 +271,16 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
               />
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Center: Large Floating Product Cutout */}
-        <div className="lg:col-span-5 relative flex flex-col items-center justify-center order-1 lg:order-2 min-h-[260px] sm:min-h-[340px] lg:min-h-[430px]">
+        <motion.div
+          initial={{ opacity: 0, y: 46, scale: 0.88 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.78, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 relative flex flex-col items-center justify-center order-1 lg:order-2 min-h-[260px] sm:min-h-[340px] lg:min-h-[430px]"
+        >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={active.id + '-shoe'}
@@ -286,10 +329,16 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                 : 'rgba(0,0,0,0.72)',
             }}
           />
-        </div>
+        </motion.div>
 
         {/* Right: Price, Colorway & Specs Readout */}
-        <div className="lg:col-span-3 hidden lg:flex flex-col items-end text-right order-3">
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-3 hidden lg:flex flex-col items-end text-right order-3"
+        >
           <AnimatePresence mode="wait">
             <motion.div
               key={active.id + '-right'}
@@ -314,7 +363,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                   className="text-[10px] uppercase tracking-[0.26em] mb-1"
                   style={{ color: theme.mutedText }}
                 >
-                  Price (PHP)
+                  Price (BDT)
                 </p>
                 <div className="flex items-baseline justify-end gap-2.5">
                   <span className="font-display text-4xl font-bold tabular-nums leading-none">
@@ -356,11 +405,17 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
 
       {/* Bottom Floating Horizontal Product Selector Carousel */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto pt-4 flex items-center gap-3 md:gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.1 }}
+        transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-20 max-w-[1440px] w-full mx-auto pt-4 flex items-center gap-3 md:gap-4"
+      >
         <button
           onClick={() => goTo(activeIndex - 1)}
           aria-label="Previous shoe"
@@ -400,7 +455,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
                   backgroundColor: isActive ? theme.cardActiveBg : theme.cardBg,
                   borderColor: isActive ? theme.text : theme.cardBorder,
                 }}
-                className={`snap-center shrink-0 w-[210px] sm:w-[228px] rounded-2xl border backdrop-blur-xl p-3 flex items-center gap-3 cursor-pointer transition-all duration-300 ${
+                className={`snap-center shrink-0 w-[186px] sm:w-[228px] rounded-2xl border backdrop-blur-xl p-2.5 sm:p-3 flex items-center gap-2.5 sm:gap-3 cursor-pointer transition-all duration-300 ${
                   isActive
                     ? 'scale-[1.03] shadow-2xl'
                     : 'opacity-80 hover:opacity-100 hover:-translate-y-0.5'
@@ -465,7 +520,7 @@ export const InteractiveShowcase: React.FC<InteractiveShowcaseProps> = ({
         >
           <ChevronRight className="w-4 h-4" />
         </button>
-      </div>
+      </motion.div>
     </section>
   )
 }

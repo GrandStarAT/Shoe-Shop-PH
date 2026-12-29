@@ -13,7 +13,11 @@ interface ProductCatalogProps {
   onQuickAdd: (product: Product) => void
 }
 
-const CATEGORIES: Array<ProductCategory | 'All'> = ['All', 'Kobe', 'GT Cut', 'Sabrina']
+const CATEGORIES: Array<ProductCategory | 'All'> = [
+  'All',
+  'Running',
+  'Lifestyle',
+]
 
 const TiltCard: React.FC<{
   product: Product
@@ -33,10 +37,10 @@ const TiltCard: React.FC<{
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 36, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.12 }}
+      transition={{ duration: 0.55, delay: (index % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMove}
       onMouseLeave={() => setRot({ x: 0, y: 0 })}
       style={{

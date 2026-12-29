@@ -33,10 +33,10 @@ export const SectionReveal: React.FC<SectionRevealProps> = ({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: false, amount: 0.06 }}
       variants={variants[variant]}
       transition={{
-        duration: 0.85,
+        duration: 0.72,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}

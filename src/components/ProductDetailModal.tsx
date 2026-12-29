@@ -50,7 +50,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-4 md:inset-10 z-[93] mx-auto max-w-[1160px] max-h-[820px] my-auto rounded-[2rem] border border-white/15 bg-[#0c0c10] text-white overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.9)] grid grid-cols-1 lg:grid-cols-12"
+            className="fixed inset-3 sm:inset-6 md:inset-10 z-[93] mx-auto max-w-[1160px] max-h-[92svh] lg:max-h-[820px] my-auto rounded-[1.5rem] sm:rounded-[2rem] border border-white/15 bg-[#0c0c10] text-white overflow-y-auto lg:overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.9)] flex flex-col lg:grid lg:grid-cols-12"
           >
             <button
               onClick={onClose}
@@ -74,7 +74,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 background: `radial-gradient(circle at 50% 45%, ${product.theme.bgTo} 0%, ${product.theme.bgFrom} 85%)`,
                 color: product.theme.text,
               }}
-              className="lg:col-span-7 relative flex flex-col items-center justify-center p-10 overflow-hidden min-h-[260px]"
+              className="lg:col-span-7 relative flex flex-col items-center justify-center p-8 sm:p-10 overflow-hidden min-h-[220px] sm:min-h-[280px] shrink-0"
             >
               <span
                 className="pointer-events-none absolute font-display font-extrabold uppercase text-[14vw] lg:text-[9rem] tracking-tighter select-none opacity-80"
@@ -138,7 +138,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     <span>Select Size (US)</span>
                     <span>{product.stock} pairs in stock</span>
                   </div>
-                  <div className="grid grid-cols-5 gap-2">
+                  <div className="grid grid-cols-4 sm:grid-cols-5 gap-2">
                     {product.sizes.map((size) => {
                       const active = selectedSize === size
                       return (

@@ -204,7 +204,7 @@ export default function App() {
       <main>
         <HeroSection
           ready={introDone}
-          featured={PRODUCTS[2]} /* Kobe 4 Black & Gold fits the monochrome hero */
+          featured={PRODUCTS[0]} /* RedTape Aero Flow in the Hero spotlight */
           onExploreShowcase={() =>
             document
               .getElementById('showcase')

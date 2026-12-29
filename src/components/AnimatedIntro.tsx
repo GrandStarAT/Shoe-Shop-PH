@@ -34,7 +34,7 @@ export const AnimatedIntro: React.FC<AnimatedIntroProps> = ({ onComplete }) => {
     return () => cancelAnimationFrame(rafId)
   }, [onComplete])
 
-  const word = 'SHOE SHOP PH'
+  const word = 'PREMIUM EXPORT SHOES'
 
   return (
     <AnimatePresence>
@@ -100,18 +100,18 @@ export const AnimatedIntro: React.FC<AnimatedIntroProps> = ({ onComplete }) => {
                 initial={{ scale: 0.72, opacity: 0, filter: 'blur(10px)' }}
                 animate={{ scale: 1, opacity: 1, filter: 'blur(0px)' }}
                 transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden ring-1 ring-white/30 bg-black shadow-[0_0_50px_rgba(255,255,255,0.12)]"
+                className="w-24 h-24 md:w-28 md:h-28 rounded-full overflow-hidden ring-1 ring-white/30 bg-white shadow-[0_0_50px_rgba(255,255,255,0.16)]"
               >
                 <img
                   src="/assets/logo.png"
-                  alt="SHOE SHOP PH"
-                  className="w-full h-full object-cover"
+                  alt="Premium Export Shoes"
+                  className="w-full h-full object-contain"
                 />
               </motion.div>
             </div>
 
             {/* Split text reveal */}
-            <div className="mt-8 overflow-hidden flex items-center gap-[0.04em]">
+            <div className="mt-8 overflow-hidden flex flex-wrap justify-center items-center gap-[0.03em] px-4">
               {word.split('').map((char, idx) => (
                 <motion.span
                   key={idx}
@@ -119,11 +119,11 @@ export const AnimatedIntro: React.FC<AnimatedIntroProps> = ({ onComplete }) => {
                   animate={{ y: 0, opacity: 1 }}
                   transition={{
                     duration: 0.65,
-                    delay: 0.25 + idx * 0.035,
+                    delay: 0.25 + idx * 0.028,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-[0.14em] ${
-                    char === ' ' ? 'w-3' : 'text-white'
+                  className={`font-display text-lg sm:text-2xl md:text-3xl font-bold tracking-[0.1em] ${
+                    char === ' ' ? 'w-2.5 sm:w-3' : 'text-white'
                   }`}
                 >
                   {char === ' ' ? '\u00A0' : char}

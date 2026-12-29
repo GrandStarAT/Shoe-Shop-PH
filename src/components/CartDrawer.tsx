@@ -105,7 +105,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     Order Reserved
                   </h3>
                   <p className="text-sm text-zinc-400 mt-2 max-w-xs leading-relaxed">
-                    Thank you for choosing SHOE SHOP PH. This is a demo checkout
+                    Thank you for choosing Premium Export Shoes. This is a demo checkout
                     confirmation.
                   </p>
                 </div>

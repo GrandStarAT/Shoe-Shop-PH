@@ -26,7 +26,7 @@ export const AnimatedTypography: React.FC<AnimatedTypographyProps> = ({
       className={className}
       initial="hidden"
       {...(inView
-        ? { whileInView: 'visible', viewport: { once: true, amount: 0.35 } }
+        ? { whileInView: 'visible', viewport: { once: false, amount: 0.25 } }
         : { animate: 'visible' })}
     >
       {parts.map((part, idx) => (

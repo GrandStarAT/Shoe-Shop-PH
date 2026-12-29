@@ -47,14 +47,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled ? 'py-3 px-4 md:px-8' : 'py-5 px-5 md:px-10'
+        scrolled ? 'py-2.5 px-3 sm:py-3 sm:px-4 md:px-8' : 'py-4 px-4 sm:py-5 sm:px-6 md:px-10'
       }`}
     >
       <div
-        className={`mx-auto max-w-[1440px] flex items-center justify-between transition-all duration-500 rounded-full ${
+        className={`mx-auto max-w-[1440px] flex items-center justify-between gap-2 transition-all duration-500 rounded-full ${
           scrolled
-            ? 'glass-dark px-5 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
-            : 'px-1 py-1 bg-transparent'
+            ? 'glass-dark px-3.5 sm:px-5 py-2 sm:py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)]'
+            : 'px-0.5 sm:px-1 py-1 bg-transparent'
         }`}
       >
         {/* Left: Logo */}
@@ -101,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           Silhouettes
                         </p>
                         <ul className="space-y-2.5 text-sm normal-case tracking-normal">
-                          {(['All', 'Kobe', 'GT Cut', 'Sabrina'] as const).map((cat) => (
+                          {(['All', 'Running', 'Lifestyle'] as const).map((cat) => (
                             <li key={cat}>
                               <button
                                 onClick={() => {
@@ -120,7 +120,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </ul>
                       </div>
                       <p className="text-[10px] text-zinc-500 normal-case tracking-normal mt-6 leading-relaxed">
-                        7 curated basketball silhouettes in Manila stock.
+                        7 curated silhouettes in Manila stock.
                       </p>
                     </div>
 
@@ -179,7 +179,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <MagneticButton
             onClick={onToggleCursor}
             aria-label={

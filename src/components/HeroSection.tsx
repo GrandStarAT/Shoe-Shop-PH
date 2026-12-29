@@ -62,7 +62,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-[100svh] w-full flex flex-col justify-between bg-[#09090b] text-white overflow-hidden pt-28 pb-10 px-6 md:px-12"
+      className="relative min-h-[100svh] w-full flex flex-col justify-between bg-[#09090b] text-white overflow-hidden pt-24 sm:pt-28 pb-8 sm:pb-10 px-4 sm:px-6 md:px-12"
     >
       {/* Monochrome ambient lighting */}
       <div className="pointer-events-none absolute inset-0">
@@ -73,18 +73,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="absolute inset-y-0 left-2/3 w-px bg-white/[0.035] hidden lg:block" />
       </div>
 
-      {/* Oversized background watermark — continuous left-to-right repeated loop */}
+      {/* Oversized background watermark — continuous right-to-left repeated loop */}
       <div
         ref={watermarkRef}
-        className="pointer-events-none absolute top-1/2 -translate-y-1/1 inset-x-0 select-none overflow-hidden"
+        className="pointer-events-none absolute top-1/2 -translate-y-1/2 inset-x-0 select-none overflow-hidden"
       >
-        <div className="animate-marquee-ltr flex items-center whitespace-nowrap">
-          {Array.from({ length: 6 }).map((_, idx) => (
+        <div className="animate-marquee-rtl flex items-center whitespace-nowrap">
+          {Array.from({ length: 4 }).map((_, idx) => (
             <span
               key={idx}
-              className="font-display text-[20vw] font-extrabold uppercase tracking-tighter text-white/[0.032] leading-none pr-16 shrink-0"
+              className="font-display text-[42vw] sm:text-[26vw] md:text-[16vw] font-extrabold uppercase tracking-[-0.03em] text-white/[0.048] leading-none pr-16 md:pr-24 shrink-0"
             >
-              MONOCHROME &bull;
+              Premium Export Shoes &bull;
             </span>
           ))}
         </div>
@@ -104,7 +104,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span>Drop 01 &bull; Curated Court Archive</span>
           </motion.div>
 
-          <h1 className="font-display text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] font-bold uppercase leading-[0.94] tracking-[-0.03em]">
+          <h1 className="font-display text-[2.35rem] sm:text-6xl md:text-7xl xl:text-[5.5rem] font-bold uppercase leading-[0.94] tracking-[-0.03em]">
             <span className="block overflow-hidden">
               <motion.span
                 initial={{ y: '110%' }}
@@ -143,20 +143,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             transition={{ duration: 0.7, delay: 0.48 }}
             className="mt-7 text-sm md:text-base text-zinc-400 max-w-md leading-relaxed"
           >
-            Minimalist curation of iconic basketball silhouettes in the Philippines.
-            Kobe Protro, GT Cut Academy, and Sabrina 2 — delivered authenticated.
+            Minimalist curation of performance runners and lifestyle silhouettes in the
+            Philippines. RedTape Aero Flow, Adidas Runfalcon 5, and Crivit Pulse — delivered authenticated.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.58 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-7 sm:mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto"
           >
             <MagneticButton
               onClick={onExploreShowcase}
               data-cursor="EXPLORE"
-              className="group inline-flex items-center gap-3 rounded-full bg-white text-black px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] hover:bg-zinc-200 transition-colors"
+              className="group inline-flex items-center justify-center gap-3 rounded-full bg-white text-black px-6 sm:px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] hover:bg-zinc-200 transition-colors"
             >
               <span>Enter Showcase</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -164,7 +164,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <button
               onClick={() => onQuickView(featured)}
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-200 hover:bg-white/[0.08] transition-colors"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 sm:px-6 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-zinc-200 hover:bg-white/[0.08] transition-colors"
             >
               <span>Featured — {formatPHP(featured.price)}</span>
             </button>
@@ -196,7 +196,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 16 }}
               animate={ready ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.75 }}
-              className="hidden sm:flex absolute bottom-2 right-2 glass-dark rounded-2xl px-4 py-3 items-center gap-4 shadow-2xl"
+              className="hidden sm:flex absolute bottom-2 right-2 glass-dark rounded-2xl px-4 py-3 items-center gap-4 shadow-2xl z-20"
             >
               <div>
                 <p className="text-[10px] uppercase tracking-[0.24em] text-zinc-400">

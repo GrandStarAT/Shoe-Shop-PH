@@ -115,7 +115,13 @@ body {
 .animate-marquee-ltr {
   display: flex;
   width: max-content;
-  animation: marquee-scroll-ltr 42s linear infinite;
+  animation: marquee-scroll-ltr 95s linear infinite;
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 95s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -150,7 +156,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-shoe,
   .animate-marquee,
-  .animate-marquee-ltr {
+  .animate-marquee-ltr,
+  .animate-marquee-rtl {
     animation: none;
   }
 }
